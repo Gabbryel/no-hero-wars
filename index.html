@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>No Hero Wars</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<div id="stage"><canvas id="gl"></canvas><canvas id="over"></canvas></div>
+
+<div id="top"><button id="bMenu" title="Tasta P">Meniu</button><span id="tTime"></span><span id="tSalt"></span><span id="tPow"></span></div>
+<div id="news"><p id="goal" role="status"></p><div id="log" aria-live="polite"></div></div>
+<div id="dets" aria-label="Detașamente"></div>
+<section id="info" hidden></section>
+<section id="ups" hidden aria-label="Îmbunătățiri"><header><h2>Îmbunătățiri</h2><button id="upsX" aria-label="Închide">×</button></header><p>Unitățile se îmbunătățesc pe tip, inclusiv cele deja făcute. Fiecare nivel mai aduce și viață: +10% la unități, +25% la clădiri. Se plătește treptat; apasă din nou ca să anulezi.</p><div id="upsList"></div></section>
+<button id="paused" hidden>Pauză<span>Apasă aici sau tasta P ca să continui</span></button>
+
+<nav id="nav" aria-label="Navigare pe hartă"><button id="nHome" title="Tasta H">La bază</button><button id="nMap" title="Tasta M">Toată harta</button><button id="nOut" aria-label="Depărtează">−</button><button id="nIn" aria-label="Apropie">+</button></nav>
+
+<aside id="bar">
+  <div id="mapbox"><canvas id="map" width="256" height="256" aria-label="Harta mică"></canvas></div>
+  <div id="res">
+    <div><b id="salt">0</b><span>minereu</span></div>
+    <div id="pw"><span id="pwt"></span><i><u></u></i></div>
+  </div>
+  <div id="tools">
+    <button id="bRep">Repară</button><button id="bSell">Vinde</button><button id="bBox">Chenar</button>
+    <button id="bSpd">1×</button><button id="bSnd">Sunet</button><button id="bPause">Pauză</button>
+    <button id="bUps" title="Tasta U">Îmbunătățiri (U)</button>
+  </div>
+  <div id="shop"></div>
+  <p id="tip"></p>
+</aside>
+
+<div id="title">
+  <div>
+    <h1 lang="en"></h1>
+    <p>Apa s-a retras, iar pe fundul mării a rămas minereu. Ridică-ți baza, adună minereul și distruge bazele adverse.</p>
+    <button id="bCamp" class="main">Campanie: Apa care lipsește<span>Șapte misiuni cu obiective clare și un final</span></button>
+    <p id="pFree">Sau joacă o partidă liberă:</p>
+    <div class="pick"><span id="lMap">Harta</span><div id="pMap" role="group" aria-labelledby="lMap"></div><span id="lFoes">Adversari</span><div id="pFoes" role="group" aria-labelledby="lFoes"></div><span id="lLand">Peisaj</span><div id="pLand" role="group" aria-labelledby="lLand"></div><span id="lFine">Rezoluție</span><div id="pFine" role="group" aria-labelledby="lFine"></div></div>
+    <p id="pNote"></p>
+    <p id="pGo">Alege dificultatea și începe:</p>
+    <div id="levels"></div>
+    <button id="cont" hidden>Continuă partida salvată</button>
+    <section id="acct" hidden aria-label="Cont"><p id="acctWho"></p><p id="acctNote" role="status"></p><div id="acctPick" hidden><button id="acctTake"></button><button id="acctKeep">Păstrează partida de aici</button></div><div><button id="acctIn">Intră cu Google</button><button id="acctOut" hidden>Ieși din cont</button><button id="acctDel" hidden>Șterge contul</button><button id="acctNo" hidden>Renunță</button></div></section>
+    <details><summary>Comenzi</summary>
+      <dl>
+        <dt>Clic sau trage un chenar</dt><dd>selectează unități</dd>
+        <dt>Clic dreapta</dt><dd>mută, atacă, adună minereu</dd>
+        <dt>Trage cu butonul drept</dt><dd>mută harta</dd>
+        <dt>Trackpad</dt><dd>două degete mută harta, ciupitul apropie</dd>
+        <dt>W A S D, săgeți, margini</dt><dd>mută harta</dd>
+        <dt>Rotiță, + și −</dt><dd>apropie și depărtează</dd>
+        <dt>M</dt><dd>toată harta; clic pe ea te duce acolo</dd>
+        <dt>Q, apoi clic</dt><dd>înaintează și atacă pe drum</dd>
+        <dt>R, apoi clic</dt><dd>patrulă; cu Shift pui mai multe puncte</dd>
+        <dt>F, apoi clic</dt><dd>escortează o unitate sau păzește o clădire</dd>
+        <dt>V, N, X</dt><dd>retragere la reparat, împrăștiere, oprire</dd>
+        <dt>Shift + clic dreapta</dt><dd>pune ordinele la rând</dd>
+        <dt>B</dt><dd>arată viața tuturor</dd>
+        <dt>U</dt><dd>îmbunătățiri</dd>
+        <dt>Y, apoi clic</dt><dd>scanează o zonă cu Radarul</dd>
+        <dt>G</dt><dd>face un detașament din trupele alese</dd>
+        <dt>1…9</dt><dd>cheamă detașamentul; de două ori te duce la el</dd>
+        <dt>Shift + 1…9</dt><dd>pune trupele alese în detașamentul cu acel număr</dd>
+        <dt>H, Spațiu, P</dt><dd>la Comandament, la ultima alarmă, pauză</dd>
+        <dt>Pe telefon</dt><dd>atinge ca să selectezi, apoi atinge ținta; tragi cu un deget harta, cu două apropii</dd>
+      </dl>
+    </details>
+  </div>
+</div>
+
+<section id="camp" hidden aria-label="Campanie"><header><h2>Apa care lipsește</h2><button id="campX" aria-label="Închide">×</button></header><p id="campText"></p><div><div id="campList"></div><div id="campInfo"></div></div></section>
+
+<div id="end" hidden><div><h2></h2><p></p><button id="next" class="main" hidden></button><button id="again">Înapoi la meniu</button></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

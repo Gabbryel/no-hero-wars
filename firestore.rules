@@ -1,0 +1,15 @@
+rules_version = '2';
+// Fiecare jucător își vede și își schimbă numai documentul lui. Restul este închis.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /jucatori/{uid} {
+      allow get, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && ok(request.resource.data);
+    }
+    function ok(d) {
+      return d.keys().hasOnly(['v', 'won', 'save', 'saveAt']) && d.keys().hasAll(['v', 'won', 'save', 'saveAt'])
+        && d.v == 1 && d.won is map && d.won.size() <= 30 && d.saveAt is number
+        && (d.save == null || (d.save is string && d.save.size() < 500000));
+    }
+  }
+}
